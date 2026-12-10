@@ -33,10 +33,10 @@
       place: "Palapag, Northern Samar",
       skills: ["Figma", "Python", "HTML5", "CSS3"],
       photo: "Other Source/Rionel.webp",
-      quote: "If being delicious was a crime, I'm serving the jail for life",
+      quote: "VENI,VIDI,VICI",
     },
     {
-      name: "Allen Dave M. Valencianno",
+      name: "Allen Dave M. Valenciano",
       role: "Mathematician",
       place: "Lope de Vega, Northern Samar",
       skills: ["Figma", "Python", "HTM5", "CSS3", "Java"],
