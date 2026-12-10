@@ -53,7 +53,7 @@
       <h4>Modules Download</h4>
       ${modules.map((m) => `<div class="tile" style="margin-bottom:12px"><h4>${m.t}</h4>${m.d ? `<p>${m.d}</p>` : ""}<a class="cta" href="${m.f}" download>${m.b}</a></div>`).join("")}
       <h4>Our Teacher</h4>
-      <div class="tile tch"><div class="av">NG<img src="Other Source/Norcelito.webp" alt="Teacher" onerror="this.remove()"></div>
+      <div class="tile tch"><div class="av">NG<img src="Other Source/Norcelito.jpg" alt="Teacher" onerror="this.remove()"></div>
         <div><h4>PTL. Norcelito Galvan</h4><div>Subject: <b>Quantitative Methods</b></div>
         <blockquote>"Mathematics is not about numbers, equations, or algorithms—it's about understanding."</blockquote></div></div>
     </div></div>`;
