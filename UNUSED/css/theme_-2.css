@@ -1,0 +1,152 @@
+/* ===== THEME: Emerald Nebula (Sora + DM Sans) =====
+   Load AFTER styles.css and nav.css. Colors, fonts and hover animations live here. */
+:root {
+    --bg: radial-gradient(circle at 10% 10%, #bff5c9 0, transparent 45%), radial-gradient(circle at 90% 20%, #e6f7a8 0, transparent 42%), radial-gradient(circle at 50% 100%, #a6ece0 0, transparent 52%), #f2fbf2;
+    --card: rgba(255, 255, 255, .78);
+    --tx: #0f3320;
+    --mut: #4f7459;
+    --pri: #0b7a45;
+    --bd: #c5e5cf;
+    --soft: #eef9f0;
+    --hl: #e6f58a;
+    --ok: #16a34a;
+    --okc: #fff;
+    --gl: #d3ebd9;
+    --svg: #fbfffc;
+    --ax: #0f3320;
+    --tk: #4f7459;
+    --sh: 0 8px 28px rgba(22, 120, 70, .16);
+    --glow: rgba(22, 163, 74, .30);
+    --on: #fff;
+    --navbg: linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(170, 235, 190, .75));
+    --navtx: #0f3320;
+    --navhv: rgba(22, 163, 74, .16);
+    --btn: linear-gradient(90deg, #047857, #15803d, #4d7c0f);
+    --ansbg: linear-gradient(90deg, #6ee7b7, #bef264);
+    --anstx: #052e1a;
+    --logobg: #bfe9cf
+}
+
+[data-theme=dark] {
+    --bg: radial-gradient(circle at 10% 10%, #047857 0, transparent 42%), radial-gradient(circle at 90% 20%, #4d7c0f 0, transparent 42%), radial-gradient(circle at 50% 100%, #0f766e 0, transparent 52%), #030f0a;
+    --card: rgba(6, 26, 17, .80);
+    --tx: #e6fff0;
+    --mut: #8dbfa0;
+    --pri: #6ee7b7;
+    --bd: #1f4a34;
+    --soft: #0a2318;
+    --hl: #bef264;
+    --ok: #6ee7b7;
+    --okc: #032214;
+    --gl: #12301f;
+    --svg: #05140d;
+    --ax: #a7f3d0;
+    --tk: #8dbfa0;
+    --sh: 0 8px 28px rgba(0, 0, 0, .55);
+    --glow: rgba(110, 231, 183, .32);
+    --on: #032214;
+    --navbg: linear-gradient(180deg, #030e09, #082818);
+    --navtx: #d1fae5;
+    --navhv: rgba(110, 231, 183, .16);
+    --btn: linear-gradient(90deg, #6ee7b7, #86efac, #bef264);
+    --ansbg: linear-gradient(90deg, #6ee7b7, #bef264);
+    --anstx: #032214;
+    --logobg: #04261a
+}
+
+/* ---- fonts ---- */
+body { font-family: "DM Sans", "Segoe UI", Arial, sans-serif }
+h1, h2, h3, .hero h2, .tm h4, .av { font-family: "Sora", "Segoe UI", sans-serif; letter-spacing: 0 }
+header h1 { font-size: 32px }
+.hero h2 { font-size: clamp(28px, 4.2vw, 46px) }
+html[data-nav] .brand { font-size: calc(22px * var(--ns)) }
+
+/* ---- color fixes that were hard-coded in styles.css ---- */
+main::before { background-color: var(--logobg); opacity: .4 }
+button.go { box-shadow: 0 6px 18px var(--glow) }
+.et th, [data-theme=dark] .et th { background: var(--pri); color: var(--on) }
+.vt tr.best mark { background: #052e1a; color: #bef264 }
+
+/* ---- glass look ---- */
+.card, .tile, .hero, .navpanel { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px) }
+
+/* ---- hover lift (cards + navigation) ---- */
+.card, .tile, .hero { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease }
+nav button { transition: transform .2s ease, box-shadow .2s ease, background .2s ease }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card:hover, .tile:hover, .hero:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px var(--glow);
+        border-color: var(--pri)
+    }
+
+    nav button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px var(--glow)
+    }
+}
+
+/* ===== MOBILE / ANDROID: tableau tables fit the screen, numbers never break ===== */
+@media (max-width: 760px) {
+    .card { padding: 14px 10px }
+
+    /* Tableau (.tbl) */
+    .tbl {
+        table-layout: auto;
+        width: 100%;
+        font-size: clamp(10px, 3vw, 13px)
+    }
+
+    .tbl caption { font-size: 15px; padding: 4px 2px }
+
+    .tbl th,
+    .tbl td {
+        height: auto;
+        padding: 6px 3px;
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal
+    }
+
+    /* last column = Ratio text (e.g. 12 ÷ 3 = 4): may wrap at spaces only */
+    .tbl td:last-child {
+        white-space: normal;
+        min-width: 76px
+    }
+
+    .tbl .fr { white-space: nowrap }
+    .tbl small.dec { font-size: .68em }
+    .cir { border-width: 2px; padding: 1px 6px }
+
+    /* thinner pivot highlights so they don't eat the cell space */
+    th.pc { border-width: 2px; border-bottom: 0 }
+    td.pc { border-left-width: 2px; border-right-width: 2px }
+    td.pcb { border-bottom-width: 2px }
+    td.pr { border-top-width: 2px; border-bottom-width: 2px }
+    td.prl { border-left-width: 2px }
+    td.pre { border-right-width: 2px }
+
+    /* Pivotal Elimination table (.et): fits the screen.
+       Each cell = formula, then "= result" on the next line. Numbers never split. */
+    .et {
+        table-layout: auto;
+        width: 100%;
+        font-size: clamp(9.5px, 2.8vw, 12.5px)
+    }
+
+    .et th,
+    .et td {
+        padding: 5px 3px;
+        line-height: 1.35;
+        overflow-wrap: normal;
+        word-break: normal
+    }
+
+    .et .nb,
+    .et .fr { white-space: nowrap }
+
+    .et small.dec { display: block; font-size: .72em }
+    .et td:first-child,
+    .et th:first-child { white-space: nowrap }
+}

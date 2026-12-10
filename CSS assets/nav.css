@@ -1,0 +1,303 @@
+/* ===== Adjustable navigation (desktop only): position + size =====
+   Load this AFTER styles.css. Phones keep the horizontal nav at the top. */
+:root {
+    --ns: 1;
+    --nw: calc(220px * var(--ns));
+    --nh: calc(64px * var(--ns));
+    /* Layout panel: FIXED positions (do not follow the nav size). Edit these two values. */
+    --pg-side: 350px;
+    --pg-bar: 110px
+}
+
+/* keep the optional logo background (main::before) beside the nav, wherever it is */
+main::before {
+    left: var(--bl, 0);
+    right: var(--br, 0);
+    top: var(--bt, 0);
+    bottom: var(--bb, 0);
+    max-width: none
+}
+
+@media (max-width: 760px) {
+
+    .navset,
+    .navgrip,
+    .navpanel {
+        display: none !important
+    }
+}
+
+@media (min-width: 761px) {
+    html[data-nav] main {
+        margin: 0 auto
+    }
+
+    html[data-nav] nav {
+        z-index: 60;
+        padding: calc(24px * var(--ns)) calc(14px * var(--ns))
+    }
+
+    html[data-nav] .brand {
+        font-size: calc(25px * var(--ns));
+        margin: 0 0 calc(26px * var(--ns))
+    }
+
+    html[data-nav] nav .mark {
+        width: calc(36px * var(--ns));
+        height: calc(36px * var(--ns))
+    }
+
+    html[data-nav] .links button {
+        font-size: calc(15px * var(--ns));
+        padding: calc(13px * var(--ns)) calc(16px * var(--ns));
+        border-radius: calc(12px * var(--ns));
+        margin-bottom: calc(6px * var(--ns))
+    }
+
+    /* LEFT / RIGHT sidebars */
+    html[data-nav="left"] {
+        --bl: var(--nw)
+    }
+
+    html[data-nav="right"] {
+        --br: var(--nw)
+    }
+
+    html[data-nav="left"] body {
+        padding-left: var(--nw)
+    }
+
+    html[data-nav="right"] body {
+        padding-right: var(--nw)
+    }
+
+    html[data-nav="left"] nav {
+        left: 0;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        width: var(--nw)
+    }
+
+    html[data-nav="right"] nav {
+        left: auto;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--nw)
+    }
+
+    html[data-nav="left"] .links button.navset,
+    html[data-nav="right"] .links button.navset {
+        margin-top: auto
+    }
+
+    html[data-nav="left"] .links button.theme,
+    html[data-nav="right"] .links button.theme {
+        margin-top: 0
+    }
+
+    /* TOP / BOTTOM bars */
+    html[data-nav="top"] {
+        --bt: var(--nh);
+        scroll-padding-top: var(--nh)
+    }
+
+    html[data-nav="bottom"] {
+        --bb: var(--nh);
+        scroll-padding-bottom: var(--nh)
+    }
+
+    html[data-nav="top"] body {
+        padding-top: var(--nh)
+    }
+
+    html[data-nav="bottom"] body {
+        padding-bottom: var(--nh)
+    }
+
+    html[data-nav="top"] nav,
+    html[data-nav="bottom"] nav {
+        left: 0;
+        right: 0;
+        width: auto;
+        height: var(--nh);
+        flex-direction: row;
+        align-items: center;
+        padding: 0 calc(24px * var(--ns));
+        box-shadow: var(--sh)
+    }
+
+    html[data-nav="top"] nav {
+        top: 0;
+        bottom: auto
+    }
+
+    html[data-nav="bottom"] nav {
+        top: auto;
+        bottom: 0
+    }
+
+    html[data-nav="top"] .bar,
+    html[data-nav="bottom"] .bar {
+        flex: none;
+        margin-right: calc(20px * var(--ns))
+    }
+
+    html[data-nav="top"] .brand,
+    html[data-nav="bottom"] .brand {
+        margin: 0;
+        flex: none
+    }
+
+    html[data-nav="top"] .links,
+    html[data-nav="bottom"] .links {
+        flex: 1;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: calc(6px * var(--ns));
+        overflow-x: auto
+    }
+
+    html[data-nav="top"] .links button,
+    html[data-nav="bottom"] .links button {
+        width: auto;
+        flex: none;
+        margin: 0;
+        white-space: nowrap
+    }
+
+    html[data-nav="top"] .links button.navset,
+    html[data-nav="bottom"] .links button.navset {
+        margin-left: auto
+    }
+
+    /* settings button */
+    button.navset {
+        background: var(--navhv);
+        text-align: center
+    }
+
+    /* drag handle on the edge facing the page */
+    .navgrip {
+        position: absolute;
+        z-index: 2;
+        touch-action: none;
+        transition: background .15s
+    }
+
+    .navgrip:hover,
+    .navgrip.on {
+        background: var(--pri);
+        opacity: .45
+    }
+
+    html[data-nav="left"] .navgrip {
+        top: 0;
+        bottom: 0;
+        right: -5px;
+        width: 10px;
+        cursor: col-resize
+    }
+
+    html[data-nav="right"] .navgrip {
+        top: 0;
+        bottom: 0;
+        left: -5px;
+        width: 10px;
+        cursor: col-resize
+    }
+
+    html[data-nav="top"] .navgrip {
+        left: 0;
+        right: 0;
+        bottom: -5px;
+        height: 10px;
+        cursor: row-resize
+    }
+
+    html[data-nav="bottom"] .navgrip {
+        left: 0;
+        right: 0;
+        top: -5px;
+        height: 10px;
+        cursor: row-resize
+    }
+
+    /* settings panel */
+    .navpanel {
+        position: fixed;
+        z-index: 70;
+        width: 250px;
+        padding: 14px 16px;
+        background: var(--card);
+        color: var(--tx);
+        border: 1px solid var(--bd);
+        border-radius: 16px;
+        box-shadow: var(--sh)
+    }
+
+    html[data-nav="left"] .navpanel {
+        left: var(--pg-side);
+        bottom: 14px
+    }
+
+    html[data-nav="right"] .navpanel {
+        right: var(--pg-side);
+        bottom: 14px
+    }
+
+    html[data-nav="top"] .navpanel {
+        top: var(--pg-bar);
+        right: 14px
+    }
+
+    html[data-nav="bottom"] .navpanel {
+        bottom: var(--pg-bar);
+        right: 14px
+    }
+
+    .navpanel h4 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        color: var(--pri)
+    }
+
+    .np-l {
+        display: block;
+        margin: 12px 0 6px;
+        font-size: 14px;
+        font-weight: 600
+    }
+
+    .np-pos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px
+    }
+
+    .np-pos button {
+        padding: 8px;
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        background: var(--soft);
+        color: var(--tx);
+        font-weight: 600;
+        cursor: pointer
+    }
+
+    .np-pos button[aria-pressed="true"] {
+        background: var(--pri);
+        color: var(--on);
+        border-color: var(--pri)
+    }
+
+    .navpanel input[type=range] {
+        width: 100%;
+        padding: 0;
+        margin: 4px 0 10px;
+        border: 0;
+        background: none
+    }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simplex Method Solver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="CSS assets/styles.css" />
+    <link rel="stylesheet" href="CSS assets/nav.css" />
+    <link rel="stylesheet" href="CSS assets/theme.css" />
+    
+</head>
+
+<body>
+    <nav>
+        <div class="bar">
+            <h2 class="brand">
+                <svg class="mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+                    <path d="M5 31V14L21 5l14 12-5 14z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M5 31h25l5-14" fill="none" stroke="var(--pri)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="5" cy="31" r="2.6" fill="currentColor" /><circle cx="30" cy="31" r="2.6" fill="currentColor" /><circle cx="35" cy="17" r="4.2" fill="var(--pri)" />
+                </svg>
+                <span>Simplex <em>Lab</em></span>
+            </h2>
+            <button class="theme top" aria-label="Dark / Light" onclick="toggleTheme()">&#9680;</button>
+        </div>
+        <div class="links">
+            <button class="on" data-t="Home" onclick="show('home', this)">Home</button>
+            <button data-t="Simplex Method" onclick="show('solver', this)">Solver</button>
+            <button data-t="About my Team" onclick="show('team', this)">About my Team</button>
+            <button data-t="Reviewer" onclick="show('rev', this)">Reviewer</button>
+            <button class="theme" onclick="toggleTheme()">&#9680; Dark / Light</button>
+        </div>
+    </nav>
+    <main>
+        <header>
+            <h1 id="ttl">Home</h1>
+        </header>
+
+        <section class="pg" id="home"></section>
+
+        <section class="pg" id="solver" hidden>
+            <div class="card">
+                <label>Objective Type</label><input value="Maximize" readonly />
+                <label>Objective Function (Z =)</label><input id="obj" value="1.5x + 1.2y" placeholder="e.g. 3x + 2y" />
+                <label>Constraints (use &lt;=)</label>
+                <div id="cons"></div>
+                <button class="ghost" onclick="addC('')">+ Add constraint</button>
+                <button class="go" onclick="solve()">Solve LP Model</button>
+                <p id="err"></p>
+            </div>
+            <div id="out"></div>
+        </section>
+
+        <section class="pg" id="team" hidden></section>
+
+        <section class="pg" id="rev" hidden></section>
+    </main>
+    <script src="JS assets/solver.js"></script>
+    <script src="JS assets/input.js"></script>
+    <script src="JS assets/home.js"></script>
+    <script src="JS assets/team.js"></script>
+    <script src="JS assets/reviewer.js "></script>
+    <script src="JS assets/nav.js"></script>
+</body>
+
+</html>
