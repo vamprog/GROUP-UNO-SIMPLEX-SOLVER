@@ -995,7 +995,7 @@ main::before {
     right: 0;
     z-index: -1;
     pointer-events: none;
-    background: #bfe4f8 url("../Other Source/UEPlogo1.jpg") center / cover no-repeat;
+    background: #bfe4f8 url("../Other Source/UEPlogo1.webp") center / cover no-repeat;
     opacity: .50;
     /* 75% */
 }
