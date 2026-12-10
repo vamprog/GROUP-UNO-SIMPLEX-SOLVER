@@ -6,7 +6,7 @@
       role: "Back-End Developer",
       place: "Lavezares, Northern Samar",
       skills: ["Python", "Java", "Javascipt", "Figma", "CSS3", "HTML5"],
-      photo: "Other Source/Jm.jpg",
+      photo: "Other Source/Jm.webp",
       quote:
         "In mathematics, you don't understand things. You just get used to them",
     },
@@ -15,7 +15,7 @@
       role: "UI/UX Designer",
       place: "Mondragon, Northern Samar",
       skills: ["Figma", "CSS3", "HTML5", "Python"],
-      photo: "Other Source/Keisha.jpg",
+      photo: "Other Source/Keisha.webp",
       quote: "A good design is a hard one",
     },
     {
@@ -23,7 +23,7 @@
       role: "Front-End Developer",
       place: "Lope de Vega, Northern Samar",
       skills: ["Figma", "Python", "HTML5"],
-      photo: "Other Source/jenua.jpg",
+      photo: "Other Source/jenua.webp",
       quote:
         "Ang buhay ay parang kape, minsan matapang, minsan mapait, minsan... wala, wala lang akong pambili",
     },
@@ -32,7 +32,7 @@
       role: "Front-End Developer",
       place: "Palapag, Northern Samar",
       skills: ["Figma", "Python", "HTML5", "CSS3"],
-      photo: "Other Source/Rionel.jpg",
+      photo: "Other Source/Rionel.webp",
       quote: "If being delicious was a crime, I'm serving the jail for life",
     },
     {
@@ -40,7 +40,7 @@
       role: "Mathematician",
       place: "Lope de Vega, Northern Samar",
       skills: ["Figma", "Python", "HTM5", "CSS3", "Java"],
-      photo: "Other Source/Allen Pic.jpg",
+      photo: "Other Source/Allen Pic.webp",
       quote:
         "Do not worry about your difficulties in Mathematics. I can assure you mine are still greater.",
     },
@@ -49,7 +49,7 @@
       role: "UI/UX Designer",
       place: "Catubig, Northern Samar",
       skills: ["Figma", "Python", "HTML5"],
-      photo: "Other Source/Der.jpg",
+      photo: "Other Source/Der.webp",
       quote: "Walang init-init sa taong inheat",
     },
   ];
